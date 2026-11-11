@@ -51,13 +51,38 @@ Before changing anything, inspect all Java files.
 Answer:
 
 . Which class is abstract?
+
+    Device
+
 . Which classes inherit from another class?
+
+    Lamp and Thermostat inherit from Device
+
 . Which class implements `Switchable`?
+
+    Nur Lamp
+
 . Which class stores several `Device` references?
+
+    Room
+
 . Which class stores several `Room` references?
+
+    SmartHome
+
 . Where can you identify composition?
+
+    Zwischen SmartHome und Room, da die Räume nur über das SmartHome erstellt werden können und ohne das SmartHome nicht existieren können.
+
 . Where can you identify aggregation?
+
+    Zwischen Room und Device, da die Geräte unabhängig von den Räumen erstellt werden können und auch ohne Räume existieren können.
+
 . Which relationships are unidirectional?
+
+    SmartHome kennt seine Räume, aber die Räume kennen das SmartHome nicht.
+    Room kennt seine Devices, aber die Devices kennen den Raum nicht.
+    Desswegen ist es undirektional.
 
 The intended simplified UML relationships are:
 
@@ -150,8 +175,16 @@ Living Room Thermostat: 21.5 °C
 Answer:
 
 . Why does `name` belong in `Device`?
+
+    Weil jedes Device einen Namen hat.
+
 . Why is `getStatus()` abstract?
+
+    Weil jedes Device denn Status anderst ausgibt
+
 . Why does `Lamp` implement `Switchable`, while `Thermostat` does not?
+
+    Weil nur Lame ein und ausgeschaltet werden kann.
 
 == Part 5: Complete the Controller
 
@@ -176,7 +209,10 @@ SmartHomeController
 
 Which object actually changes its own state?
 
+
 Why is this delegation?
+
+    Weil er die Aufgabe an das übergebene Gerät weitergibt.
 
 == Part 6: Complete `Main`
 
@@ -217,29 +253,29 @@ Complete the table.
 |Relationship |Type |Direction |Multiplicity
 
 |`SmartHome` - `Room`
-|
-|
-|
+|Komposition
+|SmartHome kennt seine Räume
+|1 .. 1
 
 |`Room` - `Device`
-|
-|
-|
+|Aggregation
+|Room kennt seine Devices
+|1 .. 0
 
 |`Lamp` - `Device`
-|
-|
-|
+|Vererbung
+|Lamp ist ein Device
+|kein Objekt
 
 |`Lamp` - `Switchable`
-|
-|
-|
+|Interface Implementation
+|Lamp erfüllt Switchable
+|kein Objekt
 
 |`SmartHomeController` - `Switchable`
-|
-|
-|
+|Delegation
+|controller verwendet ein übergebenes Gerät
+|Methodenaufruf
 |===
 
 Not every relationship is an aggregation or composition.

@@ -6,21 +6,53 @@ The optional `DEEP_DIVE.adoc` material is not required.
 == Check Your Understanding
 
 . Name all eight primitive types.
+
+    byte, short, int, long, float, double, boolean, char
+
 . Is `String` a primitive type or a reference type?
+
+    Reference type
+
 . What is the difference between declaration and initialization?
+
+    Declaration introduces the variable.
+    Initialization gives it its first usable value.
+
 . What is reassignment?
+
+    A later assignment replaces the previous value and is a reassignment.
+
 . Why can `(int) 3.9` lose information?
+
+    Because the fractional part is discarded.
+
 . What is the wrapper class for `boolean`?
+
+    Boolean
 
 == Identify the Types
 
 Open `Main.java` and identify:
 
 * four variables with primitive types;
+
+    age, temperature, courseFinished, grade
+
 * one variable with a reference type;
+
+    courseName
+
 * one widening conversion;
+
+    int to double: age to temperature
+
 * one narrowing conversion;
+
+    double to int: ageAsDouble to wholeTermperature
+
 * one wrapper-class variable.
+
+    boxedAge
 
 == Predict the Output
 
@@ -38,9 +70,23 @@ What is printed and why?
 Choose an appropriate Java type for each value:
 
 . a person's age;
+
+    int
+
 . whether a door is open;
+
+    boolean
+
 . a product price;
+
+    double
+
 . one character;
+
+    char
+
 . a person's full name.
+
+    String
 
 Explain each choice.
