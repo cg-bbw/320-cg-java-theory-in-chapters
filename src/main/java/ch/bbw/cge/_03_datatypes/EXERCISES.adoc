@@ -44,11 +44,11 @@ Open `Main.java` and identify:
 
 * one widening conversion;
 
-    int to double: age to temperature
+    int to double: age to ageAsDouble
 
 * one narrowing conversion;
 
-    double to int: ageAsDouble to wholeTermperature
+    double to int: temperature to wholeTemperature
 
 * one wrapper-class variable.
 
@@ -64,6 +64,8 @@ System.out.println(whole);
 ----
 
 What is printed and why?
+
+    8, weil von double auf int nur noch ganze Zahlen, somit werden die Zahlen nach dem Komma abgeschnitten
 
 == Choose a Type
 
