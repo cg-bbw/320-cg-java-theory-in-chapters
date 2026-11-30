@@ -12,9 +12,33 @@ Unterklassen überschrieben die Factory Methode um zu entscheiden, welche Objekt
 
 3. Which classes or interfaces usually participate?
 
--
+- product (interface)
+- concrete product (klassen, die das Interface implementieren)
+- creator (class mit factory methode)
+- concrete creator (unterklassen, die die Factory Methode überschreibt)
+
 4. What responsibility does each participant have?
+
+- product: definiert das Interface für die Objekte, die erzeugt werden
+- concrete product: implementiert das Interface mit seiner Logik.
+- creator: definiert die Factory Methode und führt die Logik aus über das Interface aus.
+- concrete creator: überschreibt die Factory Methode um die konkrete Klasse zu erzeugen.
+
 5. What advantages does the pattern provide?
+
+- Die Hauptlogik hängt nicht mehr an den konkreten Klassen, sondern nur noch am Interface.
+- Man kann leicht neue Objekttypen hinzufügen, ohne die Hauptlogik zu ändern. Deswegen nutzt man auch grundsätzlich factory method.
+- Es liegt alles gebündelt an einer Stelle.
+
 6. What disadvantages or limitations can it have?
+
+- Es kann zu vielen unterklassen kommen, was dazu führen kann, dass ein Projekt unübersichtlich wird.
 7. In which situations would you use the pattern?
+
+- Wenn man sich unsicher ist, welche Objkettypen in der Zukunft benötigt werden.
+- Wenn man Frameworks baut, damit andere Nutzer ihre Komponenten einfügen können.
+
 8. In which situations would you probably not use it?
+
+- Wenn man nur wenige Objekttypen hat sie sich die ändern.
+- Wenn man ganze Gruppen zusammengehörigen Objekten erzeugen muss, dann nutz man eher Abstract Factory.
