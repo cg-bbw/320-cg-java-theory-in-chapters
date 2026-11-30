@@ -6,28 +6,41 @@ The optional `DEEP_DIVE.adoc` material is not required.
 == Check Your Understanding
 
 . Why is `Car` to `Engine` modeled as composition in this example?
+-> Because the `Engine`'s lifecycle is tied to the `Car`; it cannot exist independently or be shared.
 . Why is `Team` to `Player` modeled as aggregation?
+-> Because `Player`s can exist independently of the `Team` and can be shared or move between teams.
 . Does Java enforce the difference between aggregation and composition?
+-> No. Java treats both the same way (using object references); the distinction is purely conceptual design.
 . What does unidirectional mean?
+-> Only one class holds a reference to the other, so navigation only goes in a single direction.
 . What does multiplicity describe?
+-> How many instances of a class can participate in the relationship (e.g., `1` to `*`).
 
 == Inspect the Code
 mj
 For each relationship below, identify which class stores the reference:
 
 . `Car` and `Engine`;
+-> `Car` stores the reference to `Engine`.
 . `Team` and `Player`.
+-> `Team` stores references to `Player`s.
 
 Explain why the relationships are unidirectional in the current code.
+-> Because navigation is only needed in one direction (e.g., a Car needs its Engine, but an Engine doesn't need to know which Car it's in).
 
 == Classify the Relationship
 
 For each situation, choose the most suitable modeling term and explain your reasoning:
 
 . A `House` creates and owns its `Room` objects.
+-> Composition (`House` owns `Room`s; they cannot exist without it).
 . A `Playlist` stores references to existing `Song` objects.
+-> Aggregation (`Playlist` references `Song`s; songs exist independently).
 . A `Doctor` treats a `Patient` during an appointment.
+-> Association (`Doctor` and `Patient` interact, but have independent lifecycles and no ownership).
 
 == UML Practice
 
 Draw the two relationships from this package and include a suitable multiplicity for the simplified code.
+-> Car & Engine (Composition): `Car` ◇──────► `Engine` (Multiplicity: `Car 1` to `1 Engine`)
+-> Team & Player (Aggregation): `Team` ──◇───► `Player` (Multiplicity: `Team 1` to `* Player`)

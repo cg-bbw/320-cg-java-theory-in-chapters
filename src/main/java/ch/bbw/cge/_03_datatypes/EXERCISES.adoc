@@ -5,22 +5,22 @@ The optional `DEEP_DIVE.adoc` material is not required.
 
 == Check Your Understanding
 
-. Name all eight primitive types.
-. Is `String` a primitive type or a reference type?
-. What is the difference between declaration and initialization?
-. What is reassignment?
-. Why can `(int) 3.9` lose information?
-. What is the wrapper class for `boolean`?
+. Name all eight primitive types. - The eight primitive types are byte, short, int, long, float, double, char and boolean.
+. Is `String` a primitive type or a reference type? - String is a reference type. It is a class, and a String variable holds a reference to an object. It is only special in that it has literal syntax ("text").
+. What is the difference between declaration and initialization? - Declaration introduces a variable with its type and name: int age;. Initialization gives it its first value: age = 17;. Both can be combined: int age = 17;.
+. What is reassignment? - Reassignment means giving an already declared variable a new value: age = 18;. The type stays the same; only the stored value changes. (With final, reassignment is not allowed.)
+. Why can `(int) 3.9` lose information? - Casting a double to int cuts off the decimal part instead of rounding. (int) 3.9 becomes 3, so the .9 is lost.
+. What is the wrapper class for `boolean`? - The wrapper class for boolean is Boolean.
 
 == Identify the Types
 
 Open `Main.java` and identify:
 
-* four variables with primitive types;
-* one variable with a reference type;
-* one widening conversion;
-* one narrowing conversion;
-* one wrapper-class variable.
+* four variables with primitive types; - type is one of the eight lowercase keywords, e.g. int count = 5;, double price = 9.5;, boolean open = true;, char grade = 'A';
+* one variable with a reference type; - type starts with an uppercase letter, e.g. String name = "Alex";
+* one widening conversion; - a smaller type goes into a larger one without a cast, e.g. long big = intValue; or double d = intValue;
+* one narrowing conversion; - a larger type goes into a smaller one with an explicit cast, e.g. int i = (int) doubleValue;
+* one wrapper-class variable. - Integer, Double, Boolean, Character, ... e.g. Integer boxed = 42;
 
 == Predict the Output
 
@@ -31,16 +31,16 @@ int whole = (int) value;
 System.out.println(whole);
 ----
 
-What is printed and why?
+What is printed and why? - The cast (int) converts the double to an int by truncating, so the decimal part .7 is discarded. It does not round to 9.
 
 == Choose a Type
 
 Choose an appropriate Java type for each value:
 
-. a person's age;
-. whether a door is open;
-. a product price;
-. one character;
-. a person's full name.
+. a person's age; - int
+. whether a door is open; - boolean
+. a product price; - double
+. one character; - char
+. a person's full name. - String
 
 Explain each choice.

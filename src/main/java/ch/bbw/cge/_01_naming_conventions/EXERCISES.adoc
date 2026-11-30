@@ -4,11 +4,11 @@ The exercises in this file use only the conventions explained in `README.adoc` a
 
 == Check Your Understanding
 
-. Which naming style is normally used for Java classes?
-. Which naming style is normally used for methods?
-. Which naming style is normally used for local variables and parameters?
-. Why does this project use `_01_...` even though that is not the normal package convention?
-. What is the difference between a compiler rule and a convention?
+. Which naming style is normally used for Java classes? - Classes use UpperCamelCase(Pascal Case), e.g. `Main` or `Student Account`
+. Which naming style is normally used for methods? - Methods use lowerCamelCase and usually start with a verb, e.g. `formatProgressMessage`
+. Which naming style is normally used for local variables and parameters? - Local variables and parameters use lowerCamelCase, e.g. `studentName` or `completedExercises`
+. Why does this project use `_01_...` even though that is not the normal package convention? - A package name can’t start with a digit, so `01_naming_conventions` wouldn’t compile. The leading underscore makes it legal and keeps the chapters sorted in order. It’s a deliberate exception, since packages are normally all lowercase without underscores.
+. What is the difference between a compiler rule and a convention? - A compiler rule is enforced by the language: if you break it, the code won’t compile (e.g. an identifier starting with a digit). A convention is an agreement among developers. Breaking it still compiles, but the code is harder for others to read.
 
 == Improve the Names
 
@@ -16,19 +16,19 @@ Rename the following identifiers so that their purpose becomes clearer:
 
 [source,java]
 ----
-int n = 4;
-String s = "Zurich";
-boolean x = true;
+int numberOfExercises = 4;
+String cityName = "Zurich";
+boolean isActive = true;
 ----
 
 == Find the Convention Violations
 
 [source,java]
 ----
-class student_account {
+class StudentAccount {
 
-    void Print_account_data() {
-        String Customer_Name = "Robin";
+    void printAccountData() {
+        String customerName = "Robin";
     }
 }
 ----

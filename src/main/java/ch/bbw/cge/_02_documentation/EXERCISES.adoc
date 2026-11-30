@@ -4,11 +4,11 @@ The exercises in this file use only the concepts explained in `README.adoc` and 
 
 == Check Your Understanding
 
-. What is the difference between a line comment and a block comment?
-. What is the purpose of Javadoc?
-. What is the difference between a Javadoc tag and a Java annotation?
-. When should a method have an `@return` tag?
-. Give one example of a comment that would only repeat obvious code.
+. What is the difference between a line comment and a block comment? - A line comment starts with // and runs to the end of the line. A block comment starts with /* and ends with */, so it can span several lines.
+. What is the purpose of Javadoc? - Javadoc (/** ... */) documents the public API of classes, methods and fields. Tools like IntelliJ and the javadoc command turn it into readable documentation and show it as a hover tooltip, so other developers can use the code without reading its implementation.
+. What is the difference between a Javadoc tag and a Java annotation? - A Javadoc tag (@param, @return, @see, ...) lives inside a comment and is only read by documentation tools. It has no effect on the compiled program. A Java annotation (@Override, @Deprecated, ...) is real Java code. The compiler and other tools process it, and it can change behavior or checks.
+. When should a method have an `@return` tag? - Whenever the method returns a value, i.e. its return type is not void. The tag explains what the returned value means. Constructors and void methods don’t get one.
+. Give one example of a comment that would only repeat obvious code. - // increase counter by one counter++;
 
 == Improve the Comment
 
@@ -17,7 +17,7 @@ Rewrite this code so that either the comment becomes useful or the variable name
 [source,java]
 ----
 // Number of completed exercises
-int n = 7;
+int completedExercises = 7;
 ----
 
 == Write Javadoc
@@ -26,6 +26,16 @@ Write Javadoc for this method:
 
 [source,java]
 ----
+/**
+ * Creates a greeting message for the given person.
+ *
+ * @param name the name of the person to greet
+ * @return the greeting text, e.g. "Hello Alex"
+ */
+public String formatGreeting(String name) {
+    return "Hello " + name;
+}
+
 public String formatGreeting(String name) {
     return "Hello " + name;
 }
@@ -37,14 +47,14 @@ Include an explanation, `@param`, and `@return`.
 
 Open `DocumentationExamples.java` and identify:
 
-* one line comment;
-* one block comment;
-* one Javadoc comment;
-* one `@param` tag;
-* one `@return` tag;
-* one `TODO`.
+* one line comment; //
+* one block comment; /* */
+* one Javadoc comment;/**
+* one `@param` tag; inside a Javadoc comment, followed by a parameter name
+* one `@return` tag; inside a Javadoc comment of a non-void method
+* one `TODO`. a comment containing the word TODO
 
-Then open `DocumentationLinkedClass.java` and find the `@see` tag.
+Then open `DocumentationLinkedClass.java` and find the `@see` tag. inside a Javadoc comment in DocumentationLinkedClass.java, pointing to another class or method
 
 == Explore the IDE
 

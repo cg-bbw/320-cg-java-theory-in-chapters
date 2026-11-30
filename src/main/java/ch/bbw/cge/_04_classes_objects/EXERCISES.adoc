@@ -5,24 +5,24 @@ The optional `DEEP_DIVE.adoc` material is not required.
 
 == Check Your Understanding
 
-. What is the difference between a class and an object?
-. What is an instance field?
-. What is the difference between a parameter and an argument?
-. Why does a constructor have no return type?
-. What does `this.model = model;` mean?
-. What is the difference between object state and behavior?
+. What is the difference between a class and an object? - A class is a blueprint: it defines which fields and methods something has. An object is a concrete instance created from that class with new. One class can have many objects, each with its own values.
+. What is an instance field? - An instance field is a variable declared in a class (outside any method, without static). Every object gets its own copy, so each object can hold different values.
+. What is the difference between a parameter and an argument? - A parameter is the variable in the method or constructor declaration (int speed in accelerate(int speed)). An argument is the actual value passed in the call (50 in accelerate(50)).
+. Why does a constructor have no return type? - A constructor does not return a value. Its job is to initialize a new object, and new itself produces the reference to it. The name must match the class name, which is how Java recognizes it as a constructor rather than a method.
+. What does `this.model = model;` mean? - this.model = model; assigns the value of the parameter model to the instance field model of the current object. this refers to the object being constructed or used. It is needed because the parameter has the same name and would otherwise hide the field.
+. What is the difference between object state and behavior? - State is the data an object currently holds (its field values, e.g. the current speed). Behavior is what the object can do (its methods, e.g. accelerate). Behavior often changes state.
 
 == Mark the Code
 
 In `Car.java`, identify:
 
-* the class declaration;
-* three instance fields;
-* one constructor;
+* the class declaration; - public class Car
+* three instance fields; - private String model;
+* one constructor; public Car(String model, int year)
 * two constructor parameters;
-* one method parameter;
-* one local variable;
-* one method returning a value.
+* one method parameter; - public void accelerate
+* one local variable; - String description = year + " " + model;
+* one method returning a value. - public int getSpeed() { return speed; }
 
 == Extend the Example
 
