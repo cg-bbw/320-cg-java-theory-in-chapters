@@ -1,6 +1,8 @@
 package ch.bbw.cge._12_design_patterns.strategy;
 
+
 public class PaymentProcessor {
+
     private PaymentStrategy strategy;
 
     public void setStrategy(PaymentStrategy strategy) {
@@ -13,5 +15,7 @@ public class PaymentProcessor {
                     "No payment strategy selected."
             );
         }
+
+        strategy.pay(amount);
     }
 }
