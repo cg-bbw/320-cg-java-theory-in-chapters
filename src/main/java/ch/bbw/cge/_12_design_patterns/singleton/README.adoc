@@ -1,6 +1,6 @@
 = Singleton
 
-Ein Singleton hat nur eine Instanz.
+Ein Singleton hat nur eine Instanz. Mehrere Referenzen erhalten deshalb dasselbe Objekt.
 
 == Logger.java
 
@@ -8,7 +8,8 @@ Ein Singleton hat nur eine Instanz.
 ----
 public class Logger {
 
-    private static Logger instance = new Logger();
+    private static final Logger instance = new Logger();
+    private int messageCount;
 
     private Logger() {
     }
@@ -16,10 +17,16 @@ public class Logger {
     public static Logger getInstance() {
         return instance;
     }
+
+    public void log(String message) {
+        messageCount++;
+        System.out.println("LOG " + messageCount + ": " + message);
+    }
 }
 ----
 
-Der Konstruktor ist privat. Deshalb erhält man das Objekt nur mit `getInstance()`.
+Der private Konstruktor verhindert die Erstellung weiterer Instanzen mit `new Logger()`.
+Die Methode `getInstance()` liefert immer dasselbe Objekt zurück.
 
 == Application.java
 
@@ -28,12 +35,19 @@ Der Konstruktor ist privat. Deshalb erhält man das Objekt nur mit `getInstance(
 Logger logger1 = Logger.getInstance();
 Logger logger2 = Logger.getInstance();
 
-System.out.println(logger1 == logger2);
+logger1.log("Programm gestartet");
+logger2.log("Benutzer angemeldet");
+
+System.out.println("Gleiche Instanz: " + (logger1 == logger2));
 ----
+
+Die Meldungsnummer wird gemeinsam gespeichert, weil beide Variablen dasselbe Objekt verwenden.
 
 Ausgabe:
 
 [source,text]
 ----
-true
+LOG 1: Programm gestartet
+LOG 2: Benutzer angemeldet
+Gleiche Instanz: true
 ----

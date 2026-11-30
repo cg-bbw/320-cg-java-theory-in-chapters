@@ -6,6 +6,9 @@ public class Application {
         Logger logger1 = Logger.getInstance();
         Logger logger2 = Logger.getInstance();
 
-        System.out.println(logger1 == logger2);
+        logger1.log("Programm gestartet");
+        logger2.log("Benutzer angemeldet");
+
+        System.out.println("Gleiche Instanz: " + (logger1 == logger2));
     }
 }
