@@ -19,7 +19,7 @@ public class SmartHome {
     public Room addRoom(String name) {
         // TODO:
         // 1. Create a new Room.
-        // 2. Store it in rooms.
+        // 2. Store it in rooms.v
         // 3. Return the created Room.
         return null;
     }
