@@ -1,0 +1,172 @@
+=== decorator/Bow.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+public class Bow implements Weapon {
+@Override
+public String getDescription() {
+return "Bow";
+}
+
+    @Override
+    public int getDamage() {
+        return 7;
+    }
+}
+
+=== decorator/FireEnchantment.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+public class FireEnchantment extends WeaponDecorator {
+private static final int EXTRA_DAMAGE = 5;
+
+    public FireEnchantment(Weapon wrappedWeapon) {
+        super(wrappedWeapon);
+    }
+
+    // The enchantment does not know what it wraps. It only adds its own part to the result of the inner weapon.
+    @Override
+    public String getDescription() {
+        return super.getDescription() + " + fire";
+    }
+
+    @Override
+    public int getDamage() {
+        return super.getDamage() + EXTRA_DAMAGE;
+    }
+}
+
+=== decorator/Main.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+public class Main {
+public static void main(String[] args) {
+Weapon plainSword = new Sword();
+Weapon fireSword = new FireEnchantment(new Sword());
+Weapon poisonFireBow = new FireEnchantment(new PoisonEnchantment(new Bow()));
+Weapon ultimateSword = new SharpnessEnchantment(
+new FireEnchantment(
+new FireEnchantment(
+new PoisonEnchantment(new Sword()))));
+
+        System.out.println("--- Inventory ---");
+        attack(plainSword);
+        attack(fireSword);
+        attack(poisonFireBow);
+        attack(ultimateSword);
+
+        System.out.println();
+        System.out.println("--- Enchanting a weapon at runtime ---");
+        Weapon playerWeapon = new Bow();
+        attack(playerWeapon);
+        playerWeapon = new SharpnessEnchantment(playerWeapon);
+        attack(playerWeapon);
+        playerWeapon = new FireEnchantment(playerWeapon);
+        attack(playerWeapon);
+    }
+
+    // The client only knows the Weapon interface. It works the same for plain and enchanted weapons.
+    private static void attack(Weapon weapon) {
+        System.out.println(weapon.getDescription() + " hits for " + weapon.getDamage() + " damage");
+    }
+}
+
+=== decorator/PoisonEnchantment.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+public class PoisonEnchantment extends WeaponDecorator {
+private static final int EXTRA_DAMAGE = 3;
+
+    public PoisonEnchantment(Weapon wrappedWeapon) {
+        super(wrappedWeapon);
+    }
+
+    // The enchantment does not know what it wraps. It only adds its own part to the result of the inner weapon.
+    @Override
+    public String getDescription() {
+        return super.getDescription() + " + poison";
+    }
+
+    @Override
+    public int getDamage() {
+        return super.getDamage() + EXTRA_DAMAGE;
+    }
+}
+
+=== decorator/README.adoc ===
+
+=== decorator/SharpnessEnchantment.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+public class SharpnessEnchantment extends WeaponDecorator {
+private static final int EXTRA_DAMAGE = 2;
+
+    public SharpnessEnchantment(Weapon wrappedWeapon) {
+        super(wrappedWeapon);
+    }
+
+    // The enchantment does not know what it wraps. It only adds its own part to the result of the inner weapon.
+    @Override
+    public String getDescription() {
+        return super.getDescription() + " + sharpness";
+    }
+
+    @Override
+    public int getDamage() {
+        return super.getDamage() + EXTRA_DAMAGE;
+    }
+}
+
+=== decorator/Sword.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+public class Sword implements Weapon {
+@Override
+public String getDescription() {
+return "Sword";
+}
+
+    @Override
+    public int getDamage() {
+        return 10;
+    }
+}
+
+=== decorator/Weapon.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+/**
+* Common interface for plain weapons and for enchantments.
+* Because both implement it, a client cannot tell whether a weapon is wrapped or not.
+*/
+public interface Weapon {
+String getDescription();
+
+    int getDamage();
+}
+
+=== decorator/WeaponDecorator.java ===
+package ch.bbw.cge._12_design_patterns.decorator;
+
+/**
+* Base class for all enchantments.
+* It implements Weapon (so it can be used wherever a Weapon is expected)
+* and contains a Weapon (the object it wraps). This combination is the core of the pattern.
+* Keeping the wrapped weapon and the default delegation here avoids repeating it in every enchantment.
+*/
+public abstract class WeaponDecorator implements Weapon {
+private final Weapon wrappedWeapon;
+
+    protected WeaponDecorator(Weapon wrappedWeapon) {
+        this.wrappedWeapon = wrappedWeapon;
+    }
+
+    @Override
+    public String getDescription() {
+        return wrappedWeapon.getDescription();
+    }
+
+    @Override
+    public int getDamage() {
+        return wrappedWeapon.getDamage();
+    }
+}
