@@ -6,11 +6,28 @@ The optional `DEEP_DIVE.adoc` material is not required.
 == Check Your Understanding
 
 . In `Animal animal = new Dog();`, what is the declared type?
+
+    Animal
+
 . What is the runtime type?
+
+    Dog
+
 . What is method overriding?
+
+    implementiert eine Unterklasse eine geerbte Methode neu oder anders.
+
 . Which `makeSound()` implementation executes and why?
+
+    Die Methode von Dog, weil die Methode in Dog überschrieben wurde.
+
 . What does dynamic method dispatch mean?
+
+    Heisst das java zur laufzeit andhand des objekttyps die passende Methode auswählt.
+
 . Why can polymorphism reduce type-specific branching?
+
+    verringt die Typ-Anfrage, weil es denn selben Type hat und die jeweilige Unterklasse selbst sein Verhalten bereitstellt.
 
 == Predict the Output
 
@@ -25,3 +42,6 @@ Add a `Duck` object to the `animals` array without changing the loop.
 == Explain the Design
 
 Explain why the loop can call `makeSound()` without checking whether the current object is a `Dog`, `Cat`, `Cow`, or `Duck`.
+
+    Dei Schleife rbaucht keine Prüfung, da alle von der Animal class erben. So ist auch die Methode makeSound() in allen Klassen verfügbar und kann aufgerufen werden.
+    So kann dei Schleife einfach die Methode nutzen.
