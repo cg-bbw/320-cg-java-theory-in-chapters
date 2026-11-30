@@ -9,5 +9,9 @@ public class Main {
 
         processor.setStrategy(new CreditCardPayment());
         processor.processPayment(50.00);
+        processor.setStrategy(new TwintPayment());
+        processor.processPayment(25.00);
+        processor.setStrategy(new PayPalPayment());
+        processor.processPayment(100.00);
     }
 }
