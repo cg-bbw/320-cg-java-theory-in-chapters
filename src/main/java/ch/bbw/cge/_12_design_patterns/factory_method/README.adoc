@@ -1,0 +1,20 @@
+*Part 1*
+
+1. What recurring software-design problem does the pattern address?
+
+- Wenn Objekte mit (new) erzeugt werden, ist der Code stark an der Klasse gebunden.
+Kommt später ein neuer Objekttype hinzu, muss der Code geändert werden und if/else oder switch abfragen eingebaut werden.
+
+2. What is the basic idea behind the solution?
+
+- Anstatt direkt die Objekte in der Hauptlogik zu erzeugen, wird eine Factory Klasse erstellt.
+Unterklassen überschrieben die Factory Methode um zu entscheiden, welche Objekte erzeugt werden. Der restliche Code arbeitet mit einem Interface.
+
+3. Which classes or interfaces usually participate?
+
+-
+4. What responsibility does each participant have?
+5. What advantages does the pattern provide?
+6. What disadvantages or limitations can it have?
+7. In which situations would you use the pattern?
+8. In which situations would you probably not use it?
