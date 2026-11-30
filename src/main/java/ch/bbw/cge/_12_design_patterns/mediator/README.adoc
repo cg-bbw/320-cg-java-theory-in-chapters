@@ -1,0 +1,33 @@
+= Mediator Pattern
+
+== Problem
+
+When many objects talk to each other directly, every object has to know all the others.
+This creates many dependencies. If one class changes, other classes often have to change too.
+
+== Idea
+
+The objects do not talk to each other. They only talk to one central object, the mediator.
+The mediator decides what happens next.
+
+== Participants
+
+* `AirTrafficMediator`: interface that defines what a plane can ask for
+* `ControlTower`: concrete mediator, manages the runway and the waiting planes
+* `Plane`: knows only the mediator, not the other planes
+* `Main`: creates the objects and runs the demonstration
+
+== Example
+
+There is only one runway. A plane does not ask the other planes if the runway is free, it asks the tower.
+
+[source,java]
+----
+public void requestLanding() {
+    System.out.println(name + ": Requesting to land.");
+    tower.requestLanding(this);
+}
+----
+
+The tower lets the plane land or puts it into a queue.
+When the runway is free again, the next waiting plane is allowed to land.
