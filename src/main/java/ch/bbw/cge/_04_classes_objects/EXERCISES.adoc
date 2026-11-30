@@ -6,23 +6,62 @@ The optional `DEEP_DIVE.adoc` material is not required.
 == Check Your Understanding
 
 . What is the difference between a class and an object?
+
+    Eine Klasse ist ein Bauplan für Objekte. Ein Objekt ist eine konkrete Instanz einer Klasse mit eigenen Feldwerten.
+
 . What is an instance field?
+
+    Ist eine Variabel, die zu einem OBjekt gehört. Jedes objekt hat eigene Werte für seine INstanzfelder.
+
 . What is the difference between a parameter and an argument?
+
+    Ein Paramter ist eine Variabel. Ein Argument ist der Wert, der an den Parameter übergeben wird.
+
 . Why does a constructor have no return type?
+
+     Ein Konstruktor initialisiert ein neu erstelltes Objekt und hat deshalb keinen Rückgabetyp. Er trägt denselben Namen wie die Klasse.
+
 . What does `this.model = model;` mean?
+
+    weisst dem Instanzfeld model des aktuellen Objektes den Wert des Parameters model zu.
+
 . What is the difference between object state and behavior?
+
+     Der Zustand eines Objekts besteht aus seinen aktuellen Feldwerten. Das Verhalten beschreibt, was das Objekt durch seine Methoden tun kann.
 
 == Mark the Code
 
 In `Car.java`, identify:
 
 * the class declaration;
+
+    public class Car
+
 * three instance fields;
+
+    private String model;
+    private int year;
+    private int speed;
+
 * one constructor;
+
+    public Car(String model, int year) {})
+
 * two constructor parameters;
+
+    model, year
+
 * one method parameter;
+
+    targetSpeed
+
 * one local variable;
+
+    String description
+
 * one method returning a value.
+
+    getDescription()
 
 == Extend the Example
 
@@ -41,10 +80,24 @@ firstCar.accelerate(50);
 Explain:
 
 * the object reference;
+
+    enthält die Refernez, dass es das erste Auto ist.
+
 * the method name;
+
+    accelerate
+
 * the argument;
+
+    50 ist der Wert
+
 * the matching parameter;
+
+    targetSpeed
+
 * the effect on the object's state.
+
+    Das Feld Speed wird auf 50 gesetzte.
 
 == UML Practice
 
