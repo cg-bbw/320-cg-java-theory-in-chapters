@@ -1,0 +1,37 @@
+= Singleton
+
+Das Singleton-Muster stellt sicher, dass es von einer Klasse höchstens eine Instanz gibt.
+Alle Aufrufe von `Logger.getInstance()` liefern dasselbe Objekt zurück.
+
+== Dateien
+
+* `Logger.java`: Singleton-Klasse mit privatem Konstruktor und `getInstance()`
+* `Application.java`: Beispielprogramm, das zwei Logger-Referenzen vergleicht
+
+== Wichtige Bestandteile
+
+[source,java]
+----
+private static Logger instance;
+
+private Logger() {
+}
+
+public static Logger getInstance() {
+    if (instance == null) {
+        instance = new Logger();
+    }
+    return instance;
+}
+----
+
+Der Konstruktor ist privat, deshalb kann von aussen kein weiteres Logger-Objekt mit
+`new Logger()` erstellt werden.
+
+== Ausführung
+
+[source,text]
+----
+LOG: Programm gestartet
+Sind beide Logger gleich? true
+----
