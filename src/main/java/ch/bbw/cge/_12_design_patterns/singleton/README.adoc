@@ -1,0 +1,41 @@
+= Singleton Pattern
+
+== Problem
+
+A server should have exactly one shared instance. Otherwise, different parts of the program might work with independent server states.
+
+== Idea
+
+The `Server` constructor is private. The class creates one instance and exposes it through `Server.getInstance()`.
+
+== Example
+
+[source,java]
+----
+Server firstReference = Server.getInstance();
+Server secondReference = Server.getInstance();
+
+System.out.println(firstReference == secondReference);
+----
+
+The result is `true`. Both variables refer to the same object, so changes made through one reference are visible through the other.
+
+== Advantages
+
+* Exactly one instance of the server exists.
+* All clients share the same state.
+* Access to the instance is controlled.
+
+== Disadvantages
+
+* It can act like a global dependency.
+* Shared state makes testing more difficult.
+* It can hide dependencies in larger programs.
+
+== When to Use It
+
+Use it for a genuinely shared resource, such as a server manager or configuration service. Do not use it simply because a class should only be used once.
+
+== Summary
+
+A private constructor prevents direct creation, and `getInstance()` always returns the same `Server` instance.
