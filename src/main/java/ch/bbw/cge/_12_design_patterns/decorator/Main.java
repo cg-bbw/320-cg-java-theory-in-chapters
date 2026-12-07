@@ -4,6 +4,8 @@ public class Main {
     public static void main(String[] args) {
         Weapon plainSword = new Sword();
         Weapon fireSword = new FireEnchantment(new Sword());
+        Weapon plainSpear = new Spear();
+        Weapon fireSpear = new FireEnchantment(new Spear());
         Weapon poisonFireBow = new FireEnchantment(new PoisonEnchantment(new Bow()));
         Weapon ultimateSword = new SharpnessEnchantment(
                 new FireEnchantment(
@@ -13,6 +15,8 @@ public class Main {
         System.out.println("--- Inventory ---");
         attack(plainSword);
         attack(fireSword);
+        attack(plainSpear);
+        attack(fireSpear);
         attack(poisonFireBow);
         attack(ultimateSword);
 
