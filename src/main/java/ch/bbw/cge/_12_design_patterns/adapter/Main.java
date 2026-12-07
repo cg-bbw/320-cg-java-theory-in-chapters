@@ -7,10 +7,9 @@ public class Main {
         System.out.println("--- Adapter Pattern Demo ---");
         Scanner scanner = new Scanner(System.in);
 
-        String weiter = "j";
+        boolean weiter = true;
 
-        // Die Schleife läuft, solange der Benutzer "j" (oder "J") eingibt
-        while (weiter.equalsIgnoreCase("j")) {
+        while (weiter) {
             System.out.print("\nGib die Temperatur in Celsius ein: ");
             double inputCelsius = scanner.nextDouble();
 
@@ -22,12 +21,26 @@ public class Main {
             FahrenheitTarget adapter = new TemperatureAdapter(celsiusSensor);
             System.out.println("Adapter (Fahrenheit): " + adapter.getTemperatureInFahrenheit() + " °F");
 
-            // Fragen, ob eine weitere Umrechnung gewünscht ist
-            System.out.print("\nNoch eine Temperatur umrechnen? (j/n): ");
-            weiter = scanner.next();
+            // Fragen, ob eine weitere Umrechnung gewünscht ist (nur j/n erlaubt)
+            weiter = askToContinue(scanner);
         }
 
         System.out.println("Programm beendet. Tschüss!");
         scanner.close();
+    }
+
+    private static boolean askToContinue(Scanner scanner) {
+        while (true) {
+            System.out.print("\nNoch eine Temperatur umrechnen? (j/n): ");
+            String answer = scanner.next().trim();
+
+            if (answer.equalsIgnoreCase("j")) {
+                return true;
+            } else if (answer.equalsIgnoreCase("n")) {
+                return false;
+            } else {
+                System.out.println("Fehler: Ungültige Eingabe! Bitte nur 'j' oder 'n' eingeben.");
+            }
+        }
     }
 }
