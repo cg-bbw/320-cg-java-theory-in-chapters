@@ -1,0 +1,58 @@
+= Singleton Pattern
+
+== Problem
+
+Several parts of an application may need the same server resource. Separate instances could duplicate state and behave inconsistently.
+
+== Idea
+
+The Singleton pattern creates exactly one instance and provides controlled access through a static method. The private constructor prevents direct instantiation.
+
+== Participants
+
+* `Server` stores the shared running state and request count.
+* `Main` obtains two references and demonstrates that they point to the same server.
+
+== Example
+
+[source,java]
+----
+private static final Server INSTANCE = new Server();
+
+private Server() {
+}
+
+public static Server getInstance() {
+    return INSTANCE;
+}
+----
+
+[source,java]
+----
+Server serverFromClientOne = Server.getInstance();
+Server serverFromClientTwo = Server.getInstance();
+
+System.out.println(serverFromClientOne == serverFromClientTwo);
+----
+
+Both references share the running state and request count.
+
+== Advantages
+
+* Exactly one instance exists.
+* Clients automatically share the same state.
+* Eager initialization is thread-safe.
+
+== Disadvantages
+
+* It resembles a global dependency.
+* Shared mutable state can complicate testing.
+* It is harder to replace than an injected dependency.
+
+== When to Use It
+
+Use it for a genuinely shared resource, such as a server manager or central configuration. Use ordinary objects or dependency injection when independent instances are needed.
+
+== Summary
+
+The private constructor prevents additional instances. `getInstance()` returns the one shared `Server` object.
