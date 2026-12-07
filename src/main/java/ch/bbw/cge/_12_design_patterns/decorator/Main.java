@@ -6,6 +6,8 @@ public class Main {
         Weapon fireSword = new FireEnchantment(new Sword());
         Weapon plainSpear = new Spear();
         Weapon fireSpear = new FireEnchantment(new Spear());
+        Weapon plainKnife = new Knife();
+        Weapon poisonKnife = new PoisonEnchantment(new Knife());
         Weapon poisonFireBow = new FireEnchantment(new PoisonEnchantment(new Bow()));
         Weapon ultimateSword = new SharpnessEnchantment(
                 new FireEnchantment(
@@ -17,6 +19,8 @@ public class Main {
         attack(fireSword);
         attack(plainSpear);
         attack(fireSpear);
+        attack(plainKnife);
+        attack(poisonKnife);
         attack(poisonFireBow);
         attack(ultimateSword);
 
