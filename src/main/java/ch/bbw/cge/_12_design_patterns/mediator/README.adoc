@@ -31,3 +31,20 @@ public void requestLanding() {
 
 The tower lets the plane land or puts it into a queue.
 When the runway is free again, the next waiting plane is allowed to land.
+
+== Advantages
+- The planes don't need to know each other.
+- All runway rules are managed in one place.
+- Adding new planes is easy without changing other classes.
+
+== Disadvantages
+- The mediator can become big and complicated.
+- If the mediator has a bug, it can affect the whole system.
+
+== When to Use It
+
+The Mediator Pattern is useful when many objects need to comunicate with each other, for example in a chat room or in air traffic control. If there are only two objects, it is not really needed.
+
+== Summary
+
+Instead of talking directly to each other, the objects communicate through a mediator. This makes the code easier to manage and reduces dependencies.
