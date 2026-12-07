@@ -1,4 +1,4 @@
-﻿package ch.bbw.cge._12_design_patterns.adapter;
+package ch.bbw.cge._12_design_patterns.adapter;
 
 public class TemperatureAdapter implements FahrenheitTarget {
     private CelsiusSensor celsiusSensor;
