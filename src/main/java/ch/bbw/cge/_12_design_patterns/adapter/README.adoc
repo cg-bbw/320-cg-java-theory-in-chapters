@@ -1,0 +1,16 @@
+= Adapter Pattern (Strukturmuster)
+:author: Illia & Alessandro
+:toc:
+
+== Zweck (Intent)
+Das Adapter Pattern ermÃ¶glicht die Zusammenarbeit von Klassen mit inkompatiblen Schnittstellen (Interfaces). Ein Adapter wickelt ein bestehendes Objekt ein und Ã¼bersetzt dessen Aufrufe in ein Format, das der Client erwartet.
+
+== Beispiel: Temperatursensor (Celsius zu Fahrenheit)
+* **Target (`FahrenheitTarget`):** Das Interface, das der Client erwartet (`getTemperatureInFahrenheit()`).
+* **Adaptee (`CelsiusSensor`):** Die bestehende Klasse mit inkompatibler Schnittstelle (`getTemperatureInCelsius()`).
+* **Adapter (`TemperatureAdapter`):** Implementiert `FahrenheitTarget`, hÃ¤lt eine Referenz auf `CelsiusSensor` und rechnet Celsius in Fahrenheit um (`(C * 1.8) + 32`).
+* **Client (`Main`):** Nutzt den Adapter Ã¼ber das `FahrenheitTarget`-Interface.
+
+== Vorteile & Nachteile
+* **Vorteile:** Bestehender Code muss nicht verÃ¤ndert werden (Open/Closed Principle); klare Trennung zwischen GeschÃ¤ftslogik und Datenkonvertierung.
+* **Nachteile:** ErhÃ¶ht die KomplexitÃ¤t durch zusÃ¤tzliche Klassen und Interfaces.
