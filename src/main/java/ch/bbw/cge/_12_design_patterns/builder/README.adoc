@@ -1,0 +1,127 @@
+= Builder Pattern
+
+== Problem
+
+Some objects have many parts, and most of them are optional.
+A burger always needs bread, but patty, sauce, lettuce, cheese, bacon and so on are all optional.
+
+Without a pattern there are two bad options:
+
+* One constructor with one parameter per part:
+`new Burger("Cheese", true, true, false, true, false, false, true, ...)`.
+Nobody can read this call, and swapping two `boolean` values is easy and the compiler does not notice it.
+* One constructor for every combination of parts. This quickly leads to dozens of constructors.
+
+== Idea
+
+Separate the *construction* of an object from the object itself.
+A separate `BurgerBuilder` collects the wishes step by step.
+Only when `build()` is called, the finished `Burger` is created.
+
+Each `add...()` method returns the builder itself (`return this`).
+This allows *method chaining* and makes the code read like a sentence.
+
+== Participants
+
+[cols="1,3"]
+|===
+|Participant |Responsibility
+
+|`Burger`
+|The product. It is created only by the builder (its constructor is package-private).
+
+|`Builder`
+|Interface that defines the final step `build()`.
+
+|`BurgerBuilder`
+|Collects the required parts (`type`, `hasBread`) via the constructor and the optional parts via `add...()` methods.
+
+|`BurgerDirector`
+|Knows ready-made "recipes" (classic, cheese, chicken, double cheese) and uses the builder to create them.
+
+|`Main`
+|The client. It asks the director for a burger or uses the builder directly.
+|===
+
+The director is optional.
+It is useful when the same combinations are needed in several places.
+
+== Example
+
+Required parts go into the constructor, optional parts are added by method calls:
+
+[source,java]
+----
+Burger customBurger = new BurgerBuilder("Custom", true)
+        .addVeganPatty()
+        .addCucumber()
+        .addPineapple()
+        .build();
+----
+
+Every `add...()` method sets one field and returns the builder:
+
+[source,java]
+----
+public BurgerBuilder addCheese() {
+    this.hasCheese = true;
+    return this;
+}
+----
+
+`build()` hands the collected values over to the product:
+
+[source,java]
+----
+public Burger build() {
+    return new Burger(this);
+}
+----
+
+The director wraps a recipe in a method with a meaningful name:
+
+[source,java]
+----
+public Burger constructClassicBurger() {
+    return new BurgerBuilder("Classic", true)
+            .addPatty()
+            .addLettuce()
+            .addSauce()
+            .build();
+}
+----
+
+The order of the `add...()` calls does not influence the result.
+`BurgerTest` checks this: a cheese burger from the director and a manually built cheese burger contain the same ingredients.
+
+== Advantages
+
+* Calls are readable because every part has a name.
+* Required and optional parts are clearly separated.
+* No need for many constructors.
+* The same builder can create different variations of the product.
+* The product can be created in one step after it is complete.
+
+== Disadvantages
+
+* More classes and more code than a simple constructor.
+* For objects with only two or three parts, the pattern is overkill.
+* Every new optional part must be added in the builder and in the product.
+
+== When to Use It
+
+Use the Builder pattern when an object has many optional parts or when a long constructor call would be hard to read.
+Do not use it for small objects with only a few required fields.
+
+== Connection to Previous Topics
+
+* *Method chaining* works because each method returns `this`.
+* *Encapsulation*: the builder keeps its fields `private`, and the `Burger` constructor is package-private, so code outside the package can only create a burger through the builder.
+* *Inheritance*: `Burger` extends `Food` and reuses its ingredient list.
+* *Interface*: `BurgerBuilder` implements `Builder`.
+* *Delegation*: the director delegates the real work to the builder.
+
+== Summary
+
+The Builder pattern creates a complex object step by step.
+The builder collects the parts, `build()` creates the finished product, and the code stays readable even if many parts are optional.
