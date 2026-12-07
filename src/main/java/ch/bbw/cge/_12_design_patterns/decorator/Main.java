@@ -8,6 +8,8 @@ public class Main {
         Weapon fireSpear = new FireEnchantment(new Spear());
         Weapon plainKnife = new Knife();
         Weapon poisonKnife = new PoisonEnchantment(new Knife());
+        Weapon plainHammer = new Hammer();
+        Weapon poisonHammer = new PoisonEnchantment(new Hammer());
         Weapon poisonFireBow = new FireEnchantment(new PoisonEnchantment(new Bow()));
         Weapon ultimateSword = new SharpnessEnchantment(
                 new FireEnchantment(
@@ -23,6 +25,8 @@ public class Main {
         attack(poisonKnife);
         attack(poisonFireBow);
         attack(ultimateSword);
+        attack(plainHammer);
+        attack(poisonHammer);
 
         System.out.println();
         System.out.println("--- Enchanting a weapon at runtime ---");
