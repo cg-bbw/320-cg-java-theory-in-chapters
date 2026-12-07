@@ -1,7 +1,6 @@
 package ch.bbw.cge._12_design_patterns.singleton;
 
 public class Server {
-    // Eager initialization with a private constructor restricts creation to this class.
     private static final Server INSTANCE = new Server();
 
     private boolean running;
