@@ -1,0 +1,125 @@
+= Strategy Pattern
+
+== Problem
+
+A payment processor may need to support different payment methods, such as credit cards, TWINT, and PayPal.
+
+Without the Strategy Pattern, the payment processor could contain separate conditions for every payment method. Whenever a new payment method is added, the processor itself would have to be changed. This can make the code harder to maintain and extend.
+
+== Idea
+
+The Strategy Pattern encapsulates different algorithms or behaviours behind a common interface.
+
+In this example, every payment method implements the `PaymentStrategy` interface. The `PaymentProcessor` uses a `PaymentStrategy` object to process a payment. The selected strategy can be changed at runtime without changing the `PaymentProcessor` class.
+
+== Participants
+
+* `PaymentStrategy` (interface): Defines the common `pay(double amount)` method that every payment strategy must implement.
+* `CreditCardPayment`: Implements `PaymentStrategy` and represents payment by credit card.
+* `TwintPayment`: Implements `PaymentStrategy` and represents payment with TWINT.
+* `PayPalPayment`: Implements `PaymentStrategy` and represents payment with PayPal.
+* `PaymentProcessor` (context): Stores the selected `PaymentStrategy` and delegates the payment to it.
+* `Main`: Creates the processor, selects different strategies, and demonstrates the pattern.
+
+== Example
+
+The `PaymentStrategy` interface defines the operation that all payment methods have in common:
+
+[source,java]
+----
+public interface PaymentStrategy {
+    void pay(double amount);
+}
+----
+
+Each concrete strategy implements this method in its own way. For example:
+
+[source,java]
+----
+public class TwintPayment implements PaymentStrategy {
+    @Override
+    public void pay(double amount) {
+        System.out.println("Paid CHF " + amount + " with TWINT.");
+    }
+}
+----
+
+The `PaymentProcessor` does not need to know how each payment method works. It delegates the payment to the currently selected strategy:
+
+[source,java]
+----
+public void setStrategy(PaymentStrategy strategy) {
+    this.strategy = strategy;
+}
+
+public void processPayment(double amount) {
+    if (strategy == null) {
+        throw new IllegalStateException("No payment strategy selected.");
+    }
+
+    strategy.pay(amount);
+}
+----
+
+In `Main`, the strategy is changed before each payment:
+
+[source,java]
+----
+PaymentProcessor processor = new PaymentProcessor();
+
+processor.setStrategy(new CreditCardPayment());
+processor.processPayment(50.00);
+
+processor.setStrategy(new TwintPayment());
+processor.processPayment(25.00);
+
+processor.setStrategy(new PayPalPayment());
+processor.processPayment(100.00);
+----
+
+When `Main.main()` is executed, the program prints:
+
+[source,text]
+----
+Paid CHF 50.0 with Credit Card.
+Paid CHF 25.0 with TWINT.
+Paid CHF 100.0 with PayPal.
+----
+
+== Connection to Previous Topics
+
+* **Interface:** `PaymentStrategy` defines a common method that all payment classes must implement.
+* **Polymorphism:** The `PaymentProcessor` works with the interface type `PaymentStrategy`. It can therefore use objects of different concrete payment classes.
+* **Composition:** `PaymentProcessor` contains a reference to a `PaymentStrategy` object.
+* **Delegation:** `PaymentProcessor` delegates the actual payment operation to the selected strategy by calling `strategy.pay(amount)`.
+* **Method overriding:** Each payment class provides its own implementation of the `pay()` method.
+
+== Advantages
+
+* New payment methods can be added without changing the `PaymentProcessor` class.
+* Payment methods can be exchanged at runtime.
+* Each payment method has its own class and responsibility.
+* The code is easier to extend and maintain because the different payment behaviours are separated.
+
+== Disadvantages
+
+* Each payment method requires its own strategy class.
+* The number of classes can increase when many strategies are added.
+* The code that uses the processor must select the appropriate strategy.
+
+== When to Use It
+
+The Strategy Pattern is useful when:
+
+* several algorithms or behaviours can be used for the same task;
+* the behaviour should be exchangeable at runtime;
+* different implementations should be kept separate;
+* new behaviours may be added in the future.
+
+For example, an online shop could offer several payment methods and allow the customer to choose one before paying.
+
+The pattern is probably unnecessary when there is only one simple way to perform an operation and no realistic need for alternative behaviours.
+
+== Summary
+
+The Strategy Pattern makes different payment methods interchangeable by placing them behind the `PaymentStrategy` interface. The `PaymentProcessor` uses the selected strategy without depending on a specific payment class. This keeps the payment behaviours separate and makes it easier to add or change payment methods.
