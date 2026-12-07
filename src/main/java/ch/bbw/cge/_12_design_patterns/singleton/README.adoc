@@ -1,41 +1,60 @@
-= Singleton Pattern
+= Singleton
 
 == Problem
 
-A server should have exactly one shared instance. Otherwise, different parts of the program might work with independent server states.
+Some resources, such as a server, configuration, or logger, should exist only once. A global access point must not create duplicate instances with separate state.
 
 == Idea
 
-The `Server` constructor is private. The class creates one instance and exposes it through `Server.getInstance()`.
+The Singleton pattern gives a class one instance and a static method to access it. In this example, `Server` eagerly creates its instance in a static final field. Its private constructor uses encapsulation to prevent clients from creating another `Server`.
+
+== Participants
+
+* `Server` is the singleton. Its private constructor controls object creation, `INSTANCE` holds the single object, and `getInstance()` provides access to it.
+* `Main` is the client. It obtains the server through `getInstance()` and demonstrates that multiple references use the same object.
 
 == Example
+
+[source,java]
+----
+private static final Server INSTANCE = new Server();
+
+private Server() {
+}
+
+public static Server getInstance() {
+    return INSTANCE;
+}
+----
+
+The client uses the access method twice:
 
 [source,java]
 ----
 Server firstReference = Server.getInstance();
 Server secondReference = Server.getInstance();
 
-System.out.println(firstReference == secondReference);
+System.out.println("Same instance: " + (firstReference == secondReference));
 ----
 
-The result is `true`. Both variables refer to the same object, so changes made through one reference are visible through the other.
+The comparison is `true`. Both references point to the same object, so two parts of the program share the server state; for example, one can start the server and the other can observe that it is running.
 
 == Advantages
 
-* Exactly one instance of the server exists.
-* All clients share the same state.
-* Access to the instance is controlled.
+* Controlled access and exactly one instance.
+* Shared state is visible through every reference.
+* The class can choose eager initialization, as here, or a lazy variant when appropriate.
 
 == Disadvantages
 
-* It can act like a global dependency.
-* Shared state makes testing more difficult.
-* It can hide dependencies in larger programs.
+* Global state can hide dependencies and increase coupling.
+* Hidden dependencies and shared state can make testing harder.
+* Thread safety must be considered. This eager initialization is thread-safe through Java class initialization; lazy variants are not automatically thread-safe.
 
 == When to Use It
 
-Use it for a genuinely shared resource, such as a server manager or configuration service. Do not use it simply because a class should only be used once.
+Use it for a genuinely shared resource, such as a logger, configuration, or connection pool. Do not use it when several instances may make sense or when the object can simply be passed as a parameter.
 
 == Summary
 
-A private constructor prevents direct creation, and `getInstance()` always returns the same `Server` instance.
+The Singleton uses a class with a private constructor and a static access method to share one object. It can simplify access to a shared resource, but may increase coupling and make testing harder.
