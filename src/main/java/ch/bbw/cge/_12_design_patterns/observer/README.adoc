@@ -1,0 +1,109 @@
+= Observer
+
+== Problem
+
+Several objects need to react when the state of another object changes.
+In an online shop, a changing order status must trigger an email to the customer, a task in the warehouse, and an update of the sales statistics.
+
+The naive solution lets the `Order` call all of these classes directly.
+Then `Order` depends on every one of them, and each new reaction forces us to modify `Order`.
+The alternative, letting every interested class ask `Order` repeatedly ("did anything change?"), wastes effort and reacts late.
+
+== Idea
+
+The object whose state changes (the *subject*) keeps a list of interested objects (the *observers*).
+Observers register themselves with the subject.
+When the state changes, the subject goes through its list and calls the same method on every observer.
+
+The subject only knows the observer *interface*, not the concrete classes behind it.
+This keeps the coupling between subject and observers low.
+
+== Participants
+
+[cols="1,3"]
+|===
+|Participant |Responsibility
+
+|`OrderObserver`
+|Interface with the method `update(...)`. It is the contract every observer fulfills.
+
+|`Order` (subject)
+|Holds the state (`OrderStatus`) and the list of observers. Offers `attach` and `detach` and calls `update` on all observers after a state change.
+
+|`CustomerEmailNotifier`, `WarehouseDisplay`, `SalesStatistics` (concrete observers)
+|Implement `OrderObserver`. Each one decides on its own how to react to a change.
+
+|`Main` (client)
+|Creates the order, registers and removes observers, and changes the status.
+|===
+
+== Example
+
+The subject stores its observers as the interface type and informs them in one place:
+
+[source,java]
+----
+public void setStatus(OrderStatus newStatus) {
+    this.status = newStatus;
+    notifyObservers();
+}
+
+private void notifyObservers() {
+    for (OrderObserver observer : new ArrayList<>(observers)) {
+        observer.update(orderId, status);
+    }
+}
+----
+
+A concrete observer only implements the interface:
+
+[source,java]
+----
+public class CustomerEmailNotifier implements OrderObserver {
+    @Override
+    public void update(String orderId, OrderStatus newStatus) {
+        System.out.println("[Email to " + emailAddress + "] Your order " + orderId + " is now " + newStatus);
+    }
+}
+----
+
+`Main` registers observers and can remove one at runtime:
+
+[source,java]
+----
+order.attach(emailNotifier);
+order.attach(new WarehouseDisplay());
+...
+order.detach(emailNotifier);
+order.setStatus(OrderStatus.SHIPPED); // no email any more
+----
+
+Run `Main.main()` to see that, after `detach`, the customer gets no more emails while the other observers keep reacting.
+
+The pattern is useful here because a new reaction (for example an SMS notifier) needs only a new class that implements `OrderObserver`. `Order` stays unchanged.
+
+== Advantages
+
+* Low coupling: the subject depends only on the `OrderObserver` interface (dependency on an abstraction).
+* Open for extension: new observers can be added without changing the subject.
+* Observers can be added and removed at runtime.
+* One state change reaches any number of observers automatically.
+
+== Disadvantages
+
+* The order in which observers are notified is not obvious and should not be relied on.
+* Many observers can make it hard to follow what a single state change causes.
+* If an observer is never detached, the subject keeps a reference to it (memory leak).
+* A slow or failing observer can block or interrupt the notification of the others, because the calls happen one after another.
+
+== When to Use It
+
+* One object's change must trigger reactions in other objects, and the number or type of these objects can change.
+* The subject should not know who reacts (event handling, notifications, user interface updates, news feeds).
+
+It is probably not worth it if only one fixed class has to react. A direct method call is simpler.
+
+== Summary
+
+The subject keeps a list of observers behind a common interface and notifies all of them when its state changes.
+This replaces direct calls to concrete classes with polymorphic calls on an interface, so subject and observers stay loosely coupled.
