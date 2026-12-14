@@ -41,8 +41,6 @@
 
 '''
 
-= Factory Method
-
 == Problem
 
 Wenn der Code Objekte direkt mit `new` erstellt, hängt er fest an diesen konkreten Klassen. Muss das Programm zwischen verschiedenen Typen wählen, entstehen oft viele `if/else`- oder `switch`-Abfragen mitten in der Hauptlogik. Kommt später ein neues Produkt hinzu, muss man diesen bestehenden Code wieder anpassen.
@@ -54,13 +52,13 @@ Eine Basisklasse (Creator) definiert eine sogenannte Factory Method und enthält
 == Beteiligte (Participants)
 
 - Product: `Notification` gibt die Methode `send` vor.
-- Concrete Products: `EmailNotification` und `SmsNotification` setzen `Notification` um und regeln den Versand für ihren jeweiligen Kanal.
+- Concrete Products: `EmailNotification`, `SmsNotification`, `WhatsAppNotification` und `InAppNotification` setzen `Notification` um und regeln den Versand für ihren jeweiligen Kanal.
 - Creator: `NotificationCreator` definiert `createNotification` und enthält den gemeinsamen Ablauf in `notifyUser`.
-- Concrete Creators: `EmailNotificationCreator` und `SmsNotificationCreator` überschreiben die Factory Method und erstellen das passende Produkt.
+- Concrete Creators: `EmailNotificationCreator`, `SmsNotificationCreator`, `WhatsAppNotificationCreator` und `InAppNotificationCreator` überschreiben die Factory Method und erstellen das passende Produkt.
 
 == Beispiel
 
-Das Beispiel simuliert den Versand von Nachrichten über die Konsole (es werden keine echten E-Mails oder SMS verschickt). `Main` nutzt beide Creators, um beide Kanäle zu zeigen.
+Das Beispiel simuliert den Versand von Nachrichten über die Konsole (es werden keine echten E-Mails, SMS oder WhatsApp-Nachrichten verschickt und keine In-App-Nachrichten gespeichert). `Main` nutzt alle vier Creators, um die Kanäle zu zeigen.
 
 Das Product-Interface legt die gemeinsame Methode fest:
 
@@ -75,13 +73,15 @@ Der abstrakte Creator nutzt Abstraktion und lose Kopplung: Die gemeinsame Logik 
 
 [source,java]
 ----
-public void notifyUser(String recipient, String message) {
-    String formattedMessage = "[Notification] " + message;
-    Notification notification = createNotification();
-    notification.send(recipient, formattedMessage);
-}
+public abstract class NotificationCreator {
+    public void notifyUser(String recipient, String message) {
+        String formattedMessage = "[Notification] " + message;
+        Notification notification = createNotification();
+        notification.send(recipient, formattedMessage);
+    }
 
-protected abstract Notification createNotification();
+    protected abstract Notification createNotification();
+}
 ----
 
 Ein Concrete Creator nutzt Vererbung und Method Overriding (Methodenüberschreibung), um das passende Produkt zu erstellen:
@@ -96,7 +96,7 @@ public class EmailNotificationCreator extends NotificationCreator {
 }
 ----
 
-Durch Polymorphismus kann die gemeinsame Logik einfach `send` über das `Notification`-Interface aufrufen – egal, welches Produkt dahintersteckt. Ausserdem kann `Main` beide Creators einheitlich über den Typ `NotificationCreator` nutzen. `Main` entscheidet zwar noch, welcher Creator gestartet wird, aber die eigentliche Versandlogik muss sich darum nicht mehr kümmern.
+Durch Polymorphismus kann die gemeinsame Logik einfach `send` über das `Notification`-Interface aufrufen – egal, welches Produkt dahintersteckt. Ausserdem kann `Main` alle Creators einheitlich über den Typ `NotificationCreator` nutzen. `Main` entscheidet zwar noch, welcher Creator gestartet wird, aber die eigentliche Versandlogik muss sich darum nicht mehr kümmern.
 
 == Vorteile
 
